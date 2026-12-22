@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurum · Shared routine</title><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css">
+<style>
+.open{display:block;margin:24px 0;padding:16px;border-radius:999px;background:#e3cb9a;color:#0c0b0a;text-align:center;font-weight:600;text-decoration:none}
+[hidden]{display:none!important}
+.list{list-style:none;padding:0}.list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(227,203,154,.16)}
+</style></head>
+<body><main>
+<nav><a href="./">Aurum</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+<div class="kicker">Shared routine</div>
+<h1 id="name">A routine for you</h1>
+<ul class="list" id="list"></ul>
+<a class="open" id="open" hidden>Open in Aurum</a>
+<p id="help">Open this page on an iPhone with Aurum installed, then tap the button. The routine is inside the link itself: nothing is sent to a server.</p>
+<p id="bad" hidden>This link is incomplete. Ask for it again and open the whole link.</p>
+<footer>© 2026 Aurum · <a href="privacy.html">Privacy policy</a></footer>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  try{
+    var code=location.hash.slice(1);
+    if(!/^[A-Za-z0-9_-]+$/.test(code)) throw 0;
+    var b=code.replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='=';
+    var w=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})));
+    if(w.v!==1||!Array.isArray(w.x)||!w.x.length) throw 0;
+    $('name').textContent=String(w.n).slice(0,60);
+    w.x.slice(0,30).forEach(function(e){
+      var li=document.createElement('li'),a=document.createElement('span'),s=document.createElement('span');
+      a.textContent=String(e[1]).slice(0,60); s.textContent=Number(e[2])+' × '+String(e[3]).slice(0,12);
+      li.append(a,s); $('list').append(li);
+    });
+    $('open').href='aurum://shared-routine?d='+code; $('open').hidden=false;
+  }catch(_){ $('help').hidden=true; $('bad').hidden=false; }
+})();
+</script>
+</body></html>
